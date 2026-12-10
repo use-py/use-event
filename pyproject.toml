@@ -7,13 +7,17 @@ readme = "README.md"
 license = "MIT"
 homepage = "https://github.com/use-py/use-event"
 repository = "https://github.com/use-py/use-event"
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
 packages = [{ include = "use_event", from = "src" }]
 
 [tool.poetry.urls]
 "Bug Tracker" = "https://github.com/use-py/use-event/issues"
 
 [tool.poetry.dependencies]
-python = "^3.10"
+python = "^3.11"
 
 
 [tool.poetry.group.test.dependencies]
