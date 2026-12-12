@@ -13,6 +13,16 @@
 - 🛡️ **错误隔离**: 单个处理器异常不影响其他处理器
 - 🪶 **轻量级**: 无外部依赖，遵循"不过度设计"原则
 
+## AI Skill
+
+本仓库提供 AI agent 可安装的接入手册：
+
+```bash
+npx skills add use-py/use-event --skill use-event
+```
+
+安装后，agent 可按 `SKILL.md` 快速接入事件注册、优先级、上下文管理和异步处理器等常见场景。
+
 ## 安装
 
 ```bash
