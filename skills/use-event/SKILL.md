@@ -7,7 +7,7 @@ description: "当需要用 use-event 在 Python 进程内发布订阅事件、�
 
 # use-event
 
-基准版本：**use-event 当前 main**（commit `35609ec`）。仓库 `pyproject.toml` 的包版本是 **0.1.0**，Python 下限 **3.11**；包内 `__version__` 仍是 **0.1.6**。运行时无第三方依赖。
+基准版本：**use-event 0.2.1**（main commit `1765c80`）。`pyproject.toml` 与 PyPI 发布版本都是 **0.2.1**，Python 约束 `>=3.11,<4.0`，license MIT；包内 `__version__` 由 `importlib.metadata` 读取已安装包版本，当前返回 **0.2.1**。运行时无第三方依赖。
 本文件以仓库 `src/`、`pyproject.toml`、README 和 `tests/` 为准。README 中的基本示例可用，但异步行为的关键边界是“emit 后继续执行”，下文会展开。
 
 ## When to use / When not to use
@@ -41,7 +41,7 @@ poetry run python -m pytest -q
 
 预期：
 
-- 当前 PyPI 发布版是 `use-event 0.1.0`，其旧元数据声明 Python `>=3.8`；当前 main 已要求 `>=3.11,<4.0`。
+- 当前 PyPI 发布版是 `use-event 0.2.1`，Requires-Python `>=3.11,<4.0`，license MIT，与 main 一致。
 - `python -c "import use_event; print(use_event.on)"` 能正常导入并打印函数对象。
 - 基础事件总线无外部服务；FastAPI 示例才需要单独安装 `fastapi`，它不是本包依赖。
 
@@ -345,7 +345,7 @@ Error in sync handler failing_handler: boom
 9. **异步完成顺序不确定**：同组 async handler 按优先级/注册顺序创建，但并发完成顺序取决于各自 I/O 或延时。
 10. **库不做线程安全承诺**：多线程同时注册、移除或 emit 时，调用方需要自行同步。
 11. **没有通配符或层级事件**：`"user.*"` 只是一个普通字符串，不会匹配 `"user.created"`。
-12. **PyPI、包元数据和 `__version__` 不同步**：当前 main 要求 Python `>=3.11,<4.0`，PyPI 0.1.0 的旧元数据是 `>=3.8`；包内 `__version__` 又是 `0.1.6`。核对来源和 Python 支持时不要只看其中一个值。
+12. **`__version__` 依赖已安装的包元数据**：它通过 `importlib.metadata` 读取已安装包的版本；直接在源码目录运行而没有安装本包时，查不到元数据会回退成 `0.0.0`。核对已安装版本用 `importlib.metadata.version("use-event")`。
 
 ## Validation
 
@@ -403,9 +403,9 @@ public API OK: 6 names
 
 ## Version & compatibility
 
-- **基准**：当前 main commit `35609ec`；`pyproject.toml` 版本 `0.1.0`，Python 约束 `^3.11`（即 `>=3.11,<4.0`）。
-- **发布差异**：PyPI 当前版本是 `0.1.0`，其元数据是 `Requires-Python >=3.8`；这是旧发布元数据，不代表当前 main 的下限。
-- **版本号陷阱**：`use_event.__version__` 返回 `0.1.6`，与 main 的 `pyproject.toml` 版本 `0.1.0` 和 PyPI 发布版本不一致；核对已安装包用 `importlib.metadata.version("use-event")`。
+- **基准**：main commit `1765c80`；`pyproject.toml` 版本 `0.2.1`，Python 约束 `^3.11`（即 `>=3.11,<4.0`），license MIT。
+- **发布状态**：PyPI 当前版本是 `0.2.1`，Requires-Python `>=3.11,<4.0`，license MIT，与 main 的 `pyproject.toml` 一致。
+- **版本号读取**：`use_event.__version__` 由 `importlib.metadata` 读取已安装包版本，当前为 `0.2.1`，与 `pyproject.toml` 一致；核对已安装包也可直接用 `importlib.metadata.version("use-event")`。
 - **依赖边界**：无运行时依赖；测试依赖 Poetry 的 `test` group。FastAPI 只是集成示例依赖，不是包依赖。
-- **API 稳定性**：项目仍是 0.x，minor 或补丁版本可能继续调整行为；建议约束为 `use-event>=0.1,<0.2`。
+- **API 稳定性**：项目仍是 0.x，minor 或补丁版本可能继续调整行为；建议约束为 `use-event>=0.2,<0.3`。
 - **发布边界**：`skills/use-event/SKILL.md` 只存在于仓库，不会进入 wheel；wheel 只包含 `use_event/` 包。
