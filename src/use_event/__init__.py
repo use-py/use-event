@@ -27,6 +27,8 @@ Example usage:
     off("user_login", handle_login)
 """
 
+from importlib.metadata import PackageNotFoundError, version
+
 from .core import (
     EventBus,
     EventHandler,
@@ -36,7 +38,11 @@ from .core import (
     off
 )
 
-__version__ = "0.1.6"
+try:
+    __version__ = version("use-event")
+except PackageNotFoundError:
+    __version__ = "0.0.0"
+
 __author__ = "MicLon <jcnd@163.com>"
 __license__ = "MIT"
 
