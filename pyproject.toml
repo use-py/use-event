@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "use-event"
-version = "0.2.1"
+version = "0.2.2"
 description = "A lightweight, dependency-free in-process event bus for Python with decorators, context managers, priority ordering, and sync/async handler support"
 authors = ["MicLon <jcnd@163.com>"]
 readme = "README.md"
