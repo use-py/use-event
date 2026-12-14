@@ -47,7 +47,7 @@ poetry run python -m pytest -q
 
 前置条件：
 
-- Python `>=3.11,<4.0`；仓库 CI 覆盖 3.11、3.12。
+- Python `>=3.11,<4.0`；仓库 CI 只测最低支持的 3.11。
 - 导入名固定为 `use_event`，包名为 `use-event`。
 - 公开 API 是 `EventBus`、`EventHandler`、`EventContextManager`、`on`、`emit`、`off`；顶层函数绑定模块级默认总线。
 
