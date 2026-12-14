@@ -7,7 +7,7 @@ description: "当需要用 use-event 在 Python 进程内发布订阅事件、�
 
 # use-event
 
-基准版本：**use-event 0.2.1**（main commit `1765c80`）。`pyproject.toml` 与 PyPI 发布版本都是 **0.2.1**，Python 约束 `>=3.11,<4.0`，license MIT；包内 `__version__` 由 `importlib.metadata` 读取已安装包版本，当前返回 **0.2.1**。运行时无第三方依赖。
+基准版本：**use-event 0.2.2**（main commit `0166885`）。`pyproject.toml` 与 PyPI 发布版本都是 **0.2.2**，Python 约束 `>=3.11,<4.0`，license MIT；包内 `__version__` 由 `importlib.metadata` 读取已安装包版本，当前返回 **0.2.2**。运行时无第三方依赖。
 本文件以仓库 `src/`、`pyproject.toml`、README 和 `tests/` 为准。README 中的基本示例可用，但异步行为的关键边界是“emit 后继续执行”，下文会展开。
 
 ## When to use / When not to use
@@ -41,7 +41,7 @@ poetry run python -m pytest -q
 
 预期：
 
-- 当前 PyPI 发布版是 `use-event 0.2.1`，Requires-Python `>=3.11,<4.0`，license MIT，与 main 一致。
+- 当前 PyPI 发布版是 `use-event 0.2.2`，Requires-Python `>=3.11,<4.0`，license MIT，与 main 一致。
 - `python -c "import use_event; print(use_event.on)"` 能正常导入并打印函数对象。
 - 基础事件总线无外部服务；FastAPI 示例才需要单独安装 `fastapi`，它不是本包依赖。
 
@@ -403,9 +403,9 @@ public API OK: 6 names
 
 ## Version & compatibility
 
-- **基准**：main commit `1765c80`；`pyproject.toml` 版本 `0.2.1`，Python 约束 `^3.11`（即 `>=3.11,<4.0`），license MIT。
-- **发布状态**：PyPI 当前版本是 `0.2.1`，Requires-Python `>=3.11,<4.0`，license MIT，与 main 的 `pyproject.toml` 一致。
-- **版本号读取**：`use_event.__version__` 由 `importlib.metadata` 读取已安装包版本，当前为 `0.2.1`，与 `pyproject.toml` 一致；核对已安装包也可直接用 `importlib.metadata.version("use-event")`。
+- **基准**：main commit `0166885`；`pyproject.toml` 版本 `0.2.2`，Python 约束 `^3.11`（即 `>=3.11,<4.0`），license MIT。
+- **发布状态**：PyPI 当前版本是 `0.2.2`，Requires-Python `>=3.11,<4.0`，license MIT，与 main 的 `pyproject.toml` 一致。
+- **版本号读取**：`use_event.__version__` 由 `importlib.metadata` 读取已安装包版本，当前为 `0.2.2`，与 `pyproject.toml` 一致；核对已安装包也可直接用 `importlib.metadata.version("use-event")`。
 - **依赖边界**：无运行时依赖；测试依赖 Poetry 的 `test` group。FastAPI 只是集成示例依赖，不是包依赖。
 - **API 稳定性**：项目仍是 0.x，minor 或补丁版本可能继续调整行为；建议约束为 `use-event>=0.2,<0.3`。
 - **发布边界**：`skills/use-event/SKILL.md` 只存在于仓库，不会进入 wheel；wheel 只包含 `use_event/` 包。
